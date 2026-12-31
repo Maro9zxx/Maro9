@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>معرض أعمالي | لقمة بيتي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f7f5f2;
+      --surface: #ffffff;
+      --ink: #221f1e;
+      --muted: #66605c;
+      --wa: #25d366;
+      --wa-dark: #1ea853;
+      --border: #e6e0d8;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.06);
+
+      --lq-bg: #171918;
+      --lq-card: #faf7f2;
+      --lq-accent: #b8332a;
+      --lq-accent-dark: #8e231c;
+      --lq-gold: #d49b35;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Cairo", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.7;
+      padding-bottom: 96px;
+    }
+    a { text-decoration: none; color: inherit; }
+    button { font-family: inherit; cursor: pointer; }
+    .container { width: min(980px, 92%); margin: 0 auto; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 20px; border-radius: 999px; font-weight: 700; font-size: 0.94rem; border: none;
+    }
+    .btn-wa { background: var(--wa); color: #fff; }
+    .btn-wa:hover { background: var(--wa-dark); }
+    .btn-dark { background: var(--ink); color: #fff; }
+    .btn-outline { background: #fff; border: 1.5px solid var(--border); color: var(--ink); }
+    .btn-sm { padding: 8px 14px; font-size: 0.85rem; }
+
+    /* Portfolio Hero */
+    header.hero-main { text-align: center; padding: 52px 0 28px; }
+    .badge {
+      display: inline-block; background: #fff; border: 1px solid var(--border);
+      padding: 6px 14px; border-radius: 999px; font-size: 0.86rem; font-weight: 700; color: var(--muted); margin-bottom: 12px;
+    }
+    header.hero-main h1 { font-size: clamp(1.85rem, 4vw, 2.6rem); font-weight: 800; line-height: 1.25; margin-bottom: 10px; }
+    header.hero-main p { color: var(--muted); max-width: 56ch; margin: 0 auto 20px; }
+    .hero-actions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+
+    /* Orbit Menu Showcase */
+    .orbit-section {
+      background: var(--lq-bg);
+      border-radius: 28px;
+      padding: 26px 20px;
+      margin: 18px 0 36px;
+      box-shadow: 0 20px 44px rgba(0,0,0,0.18);
+    }
+    .orbit-shell {
+      background: var(--lq-card);
+      color: var(--ink);
+      border-radius: 22px;
+      padding: 22px;
+    }
+    .orbit-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      font-size: 0.85rem; color: var(--muted); margin-bottom: 16px; font-weight: 700;
+    }
+    .orbit-main {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 22px;
+      align-items: center;
+    }
+    @media (max-width: 760px) {
+      .orbit-main { grid-template-columns: 1fr; }
+    }
+    .orbit-kicker { font-size: 0.82rem; font-weight: 800; color: var(--lq-accent); margin-bottom: 4px; }
+    .orbit-title { font-size: clamp(1.5rem, 3.2vw, 2.15rem); font-weight: 800; line-height: 1.15; margin-bottom: 12px; }
+    .dish-frame {
+      width: 100%; aspect-ratio: 16 / 10; border-radius: 18px;
+      overflow: hidden; background: #eee4d8; box-shadow: 0 12px 26px rgba(0,0,0,0.12);
+    }
+    .dish-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .orbit-panel {
+      background: #fff; border: 1px solid #e7dfd4; border-radius: 18px;
+      padding: 18px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .orbit-tabs { display: flex; gap: 16px; border-bottom: 1px solid #eee5d8; padding-bottom: 8px; }
+    .orbit-tab {
+      background: none; border: none; font-weight: 800; font-size: 0.92rem; color: var(--muted); padding-bottom: 4px;
+    }
+    .orbit-tab.active { color: var(--ink); border-bottom: 2.5px solid var(--lq-accent); }
+    .rating-box {
+      background: #fff3ee; border: 1px solid #f4d2c6; border-radius: 14px;
+      padding: 11px 14px; display: flex; align-items: center; gap: 12px;
+    }
+    .rating-num { font-size: 1.35rem; font-weight: 800; color: var(--lq-accent-dark); }
+    .orbit-price-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding-top: 8px; border-top: 1px solid #eee5d8;
+    }
+    .orbit-price { font-size: 1.22rem; font-weight: 800; color: var(--lq-accent-dark); }
+
+    .orbit-nav-row { margin-top: 18px; display: flex; align-items: center; gap: 10px; }
+    .arrow-btn {
+      width: 38px; height: 38px; border-radius: 999px;
+      border: 1px solid #d9cfc2; background: #fff; color: var(--ink); font-weight: 800; flex-shrink: 0;
+    }
+    .thumbs { display: flex; gap: 10px; overflow-x: auto; padding: 4px 2px; flex: 1; }
+    .thumb-btn {
+      display: flex; align-items: center; gap: 8px;
+      background: #fff; border: 2px solid #e6ddd0; border-radius: 14px;
+      padding: 6px 10px; min-width: 152px; text-align: right; flex-shrink: 0;
+    }
+    .thumb-btn.active { border-color: var(--lq-accent); background: #fff5f2; }
+    .thumb-btn img { width: 42px; height: 42px; border-radius: 10px; object-fit: cover; }
+    .thumb-btn span { font-size: 0.8rem; font-weight: 700; color: var(--ink); }
+
+    /* Pricing */
+    .pricing-head { text-align: center; margin: 38px 0 18px; }
+    .pricing-head h2 { font-size: 1.65rem; font-weight: 800; }
+    .pricing-head p { color: var(--muted); font-size: 0.95rem; }
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; margin-bottom: 34px; }
+    .price-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+      padding: 20px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 10px;
+    }
+    .price-card.featured { border: 2px solid var(--lq-accent); }
+    .price-tag { font-size: 0.78rem; font-weight: 800; color: var(--lq-accent-dark); background: #fff2ee; align-self: flex-start; padding: 3px 10px; border-radius: 999px; }
+    .price-val { font-size: 1.35rem; font-weight: 800; }
+    .price-card p { color: var(--muted); font-size: 0.9rem; flex: 1; }
+
+    /* Cart Bar & Float */
+    .cart-bar {
+      position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
+      width: min(92%, 640px); background: #120e0d; color: #fff;
+      border: 1px solid var(--lq-gold); padding: 12px 18px; border-radius: 14px;
+      display: none; align-items: center; justify-content: space-between; gap: 12px; z-index: 60;
+    }
+    .cart-bar.show { display: flex; }
+    .wa-float {
+      position: fixed; bottom: 18px; left: 18px; background: var(--wa); color: #fff;
+      padding: 12px 18px; border-radius: 999px; font-weight: 700; box-shadow: 0 8px 22px rgba(0,0,0,0.2); z-index: 40;
+    }
+    footer { text-align: center; color: var(--muted); font-size: 0.9rem; margin-top: 24px; }
+  </style>
+</head>
+<body>
+
+  <header class="hero-main container">
+    <span class="badge">معرض أعمالي • منيو تفاعلية على واتساب</span>
+    <h1>حوّل منيو مطعمك أو أكلك البيتي لصفحة تطلب مباشرة</h1>
+    <p>نموذج <strong>لقمة بيتي</strong> شغال قدامك بالأسهم والصور المصغرة وتبويب المكونات وسلة بتجمع الطلب على واتساب.</p>
+    <div class="hero-actions">
+      <a class="btn btn-wa" target="_blank" rel="noopener"
+         href="https://wa.me/201035930469?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%B4%D9%81%D8%AA%20%D9%86%D9%85%D9%88%D8%B0%D8%AC%20%D9%84%D9%82%D9%85%D8%A9%20%D8%A8%D9%8A%D8%AA%D9%8A%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D9%85%D9%84%20%D9%85%D9%88%D9%82%D8%B9%20%D9%84%D9%85%D8%AD%D9%84%D9%8A">
+        اطلب موقعك عبر واتساب
+      </a>
+      <a class="btn btn-outline" href="#pricing">شوف الباقات</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="orbit-section" id="loqma-demo">
+      <div class="orbit-shell">
+        <div class="orbit-top">
+          <span>🍲 لقمة بيتي • منيو تفاعلية</span>
+          <span id="orbit-counter">01 / 04</span>
+        </div>
+
+        <div class="orbit-main">
+          <div>
+            <div class="orbit-kicker" id="dish-kicker">#1 الأكثر طلباً</div>
+            <h2 class="orbit-title" id="dish-title">طاجن فراخ بالبطاطس</h2>
+            <div class="dish-frame">
+              <img id="dish-img" src="" alt="صورة الطبق" />
+            </div>
+          </div>
+
+          <div class="orbit-panel">
+            <div class="orbit-tabs">
+              <button type="button" class="orbit-tab active" data-tab="overview" onclick="setDishTab('overview')">Overview</button>
+              <button type="button" class="orbit-tab" data-tab="ingredients" onclick="setDishTab('ingredients')">Ingredients</button>
+            </div>
+
+            <div class="rating-box">
+              <div class="rating-num" id="dish-rating">4.9</div>
+              <div>
+                <div style="font-weight:800" id="dish-chef">شيف لقمة بيتي</div>
+                <div style="font-size:0.82rem;color:var(--muted)">تحضير طازج يومياً</div>
+              </div>
+            </div>
+
+            <p id="dish-copy" style="color:var(--muted);font-size:0.94rem;"></p>
+
+            <div class="orbit-price-row">
+              <span class="orbit-price" id="dish-price">145 ج.م</span>
+              <button type="button" class="btn btn-dark btn-sm" id="dish-add-btn">+ أضف للسلة</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="orbit-nav-row">
+          <button type="button" class="arrow-btn" onclick="stepDish(-1)" aria-label="السابق">→</button>
+          <div class="thumbs" id="orbit-thumbs"></div>
+          <button type="button" class="arrow-btn" onclick="stepDish(1)" aria-label="التالي">←</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="pricing-head">
+        <h2>باقات التنفيذ</h2>
+        <p>اختار الباقة المناسبة لحجم مطعمك أو مشروعك</p>
+      </div>
+      <div class="pricing-grid">
+        <article class="price-card">
+          <span class="price-tag">البداية</span>
+          <div class="price-val">1,000 – 1,800 ج.م</div>
+          <p>صفحة منيو متجاوبة مع الموبايل، عرض الأصناف والأسعار، وزر طلب مباشر على واتساب.</p>
+          <a class="btn btn-outline btn-sm" target="_blank" rel="noopener"
+             href="https://wa.me/201035930469?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%A8%D8%AF%D8%A7%D9%8A%D8%A9">
+            احجز البداية
+          </a>
+        </article>
+
+        <article class="price-card featured">
+          <span class="price-tag">النمو • الأكثر طلباً</span>
+          <div class="price-val">2,200 – 3,800 ج.م</div>
+          <p>منيو تفاعلية بأسلوب لقمة بيتي مع صور الأطباق، تبويب المكونات، سلة وحساب تلقائي للإجمالي.</p>
+          <a class="btn btn-wa btn-sm" target="_blank" rel="noopener"
+             href="https://wa.me/201035930469?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D9%86%D9%85%D9%88">
+            احجز النمو
+          </a>
+        </article>
+
+        <article class="price-card">
+          <span class="price-tag">المتكاملة</span>
+          <div class="price-val">4,500+ ج.م</div>
+          <p>تنظيم كتالوج كبير حتى 50+ صنف، هوية مخصصة بالكامل، ودعم/تحديثات اختيارية.</p>
+          <a class="btn btn-outline btn-sm" target="_blank" rel="noopener"
+             href="https://wa.me/201035930469?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D9%85%D8%AA%D9%83%D8%A7%D9%85%D9%84%D8%A9">
+            احجز المتكاملة
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <footer>للتواصل والطلب المباشر عبر واتساب: <strong>01035930469</strong></footer>
+  </main>
+
+  <div class="cart-bar" id="loqma-cart">
+    <div><strong id="cart-count">0</strong> أصناف — الإجمالي: <strong id="cart-total">0 ج.م</strong></div>
+    <a class="btn btn-wa btn-sm" id="cart-wa" target="_blank" rel="noopener">إرسال الطلب واتساب</a>
+  </div>
+
+  <a class="wa-float" target="_blank" rel="noopener"
+     href="https://wa.me/201035930469?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A7%D9%84%D8%A8%D9%88%D8%B1%D8%AA%D9%81%D9%88%D9%84%D9%8A%D9%88%20%D8%A8%D8%AA%D8%A7%D8%B9%D9%83">
+    تواصل واتساب 💬
+  </a>
+
+  <script>
+    const WHATSAPP = "201035930469";
+    function waUrl(msg) {
+      return "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg);
+    }
+
+    function foodSvgDataUri(title, emoji, c1, c2) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs>
+        <rect width="800" height="500" fill="#f5ede2"/>
+        <circle cx="400" cy="250" r="205" fill="url(#g)" opacity="0.92"/>
+        <circle cx="400" cy="250" r="168" fill="#fffdf9" opacity="0.18"/>
+        <text x="400" y="235" text-anchor="middle" font-size="112">${emoji}</text>
+        <text x="400" y="322" text-anchor="middle" font-family="Cairo,sans-serif" font-size="38" font-weight="800" fill="#ffffff">${title}</text>
+      </svg>`;
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    }
+
+    const loqmaDishes = [
+      {
+        id: 1,
+        kicker: "#1 الأكثر طلباً",
+        name: "طاجن فراخ بالبطاطس",
+        price: 145,
+        rating: "4.9",
+        chef: "شيف لقمة بيتي",
+        overview: "فراخ متبلة بيتي مع بطاطس وصلصة طماطم غنية، تتقدم مع أرز بالشعرية.",
+        ingredients: "صدور/أوراك دجاج • بطاطس • ثوم • صلصة طماطم • بهارات بيتي • أرز بالشعرية",
+        img: foodSvgDataUri("طاجن فراخ", "🍲", "#c0392b", "#6e1f17")
+      },
+      {
+        id: 2,
+        kicker: "#2 من الفرن",
+        name: "مكرونة بشاميل بيتي",
+        price: 120,
+        rating: "4.8",
+        chef: "مطبخ السفرة",
+        overview: "صينية ساخنة بطبقات بشاميل كريمي ولحمة مفرومة متبلة ووش محمر.",
+        ingredients: "مكرونة قلم • لحمة مفرومة • حليب • زبدة • دقيق • جبنة",
+        img: foodSvgDataUri("مكرونة بشاميل", "🍝", "#a93226", "#4a1c17")
+      },
+      {
+        id: 3,
+        kicker: "#3 مشويات",
+        name: "ساندوتش كفتة مشوية",
+        price: 65,
+        rating: "4.7",
+        chef: "ركن المشويات",
+        overview: "كفتة مشوية على الفحم مع طحينة وبقدونس وخبز طازج.",
+        ingredients: "لحم بقري مفروم • بقدونس • بصل • طحينة • خبز بلدي طازج",
+        img: foodSvgDataUri("ساندوتش كفتة", "🥖", "#8e2b20", "#2d1c19")
+      },
+      {
+        id: 4,
+        kicker: "#4 تحلية",
+        name: "أم علي بالمكسرات",
+        price: 55,
+        rating: "4.9",
+        chef: "ركن الحلويات",
+        overview: "طاجن دافي باللبن والقشطة والمكسرات المحمصة.",
+        ingredients: "رقائق مخبوزة • حليب كامل الدسم • قشطة • بندق • جوز هند",
+        img: foodSvgDataUri("أم علي", "🍮", "#d35400", "#7e2f0a")
+      }
+    ];
+
+    let activeDishIndex = 0;
+    let activeDishTab = "overview";
+    let cart = {};
+
+    function renderOrbit() {
+      const dish = loqmaDishes[activeDishIndex];
+      document.getElementById("orbit-counter").textContent = "0" + (activeDishIndex + 1) + " / 0" + loqmaDishes.length;
+      document.getElementById("dish-kicker").textContent = dish.kicker;
+      document.getElementById("dish-title").textContent = dish.name;
+      document.getElementById("dish-img").src = dish.img;
+      document.getElementById("dish-img").alt = dish.name;
+      document.getElementById("dish-rating").textContent = dish.rating;
+      document.getElementById("dish-chef").textContent = dish.chef;
+      document.getElementById("dish-copy").textContent = activeDishTab === "overview" ? dish.overview : dish.ingredients;
+      document.getElementById("dish-price").textContent = dish.price + " ج.م";
+      document.getElementById("dish-add-btn").onclick = () => addToCart(dish.id);
+
+      document.querySelectorAll(".orbit-tab").forEach(t => {
+        t.classList.toggle("active", t.dataset.tab === activeDishTab);
+      });
+
+      document.getElementById("orbit-thumbs").innerHTML = loqmaDishes.map((d, idx) => `
+        <button type="button" class="thumb-btn ${idx === activeDishIndex ? "active" : ""}" onclick="selectDish(${idx})">
+          <img src="${d.img}" alt="${d.name}" />
+          <span>${d.name}</span>
+        </button>
+      `).join("");
+    }
+
+    function selectDish(idx) {
+      activeDishIndex = (idx + loqmaDishes.length) % loqmaDishes.length;
+      renderOrbit();
+    }
+
+    function stepDish(delta) {
+      selectDish(activeDishIndex + delta);
+    }
+
+    function setDishTab(tab) {
+      activeDishTab = tab;
+      renderOrbit();
+    }
+
+    function addToCart(id) {
+      cart[id] = (cart[id] || 0) + 1;
+      updateCart();
+    }
+
+    function updateCart() {
+      const bar = document.getElementById("loqma-cart");
+      let count = 0, total = 0, lines = [];
+      for (const [id, qty] of Object.entries(cart)) {
+        const item = loqmaDishes.find(i => i.id == id);
+        if (!item) continue;
+        count += qty;
+        total += item.price * qty;
+        lines.push(item.name + " × " + qty + " = " + (item.price * qty) + " ج.م");
+      }
+      if (count > 0) {
+        bar.classList.add("show");
+        document.getElementById("cart-count").textContent = count;
+        document.getElementById("cart-total").textContent = total + " ج.م";
+        document.getElementById("cart-wa").href = waUrl("مرحباً لقمة بيتي، أريد طلب:\n" + lines.join("\n") + "\nالإجمالي: " + total + " ج.م");
+      } else {
+        bar.classList.remove("show");
+      }
+    }
+
+    renderOrbit();
+  </script>
+</body>
+</html>
